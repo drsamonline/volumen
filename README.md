@@ -1,5 +1,11 @@
 # Volumen
 
+<!-- visual:start -->
+<p align="center">
+  <img src="assets/readme/card.svg" alt="volumen — The web as text, at the speed of reading. Fork of Lynx with deterministic markdown and JSON dumps for automation. Tier 3 of the Aetheris browser family." width="100%">
+</p>
+<!-- visual:end -->
+
 **volumen, voluminis** *(n.) - a roll, a scroll, a book.* Before books had pages
 they had volume: one continuous thing you unrolled and read. That is the shape of a
 text browser, and it is the shape of the output this one produces.
