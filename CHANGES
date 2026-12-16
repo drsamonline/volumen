@@ -1,3 +1,15 @@
+2026-12-16  scripts/print.py: a markdown dump as a print-ready PDF
+
+  The serialiser does not exist yet (ROADMAP P2), but the contract does, so the
+  print half is written against it: docs/DUMP-FORMATS.md --format=markdown v1.
+
+  * scripts/print.py --check refuses a dump that breaks its own contract
+    (relative target, raw HTML, unclosed fence), naming the line, exit 1.
+  * Images print as alt text with a footnote list, because print-kit fetches
+    nothing and refuses images rather than half-doing them.
+  * 23 tests: scripts/test_print.py. The PDF case skips with a reason when
+    print-kit or typst is absent.
+
 -- $LynxId: CHANGES,v 1.1280 2026/10/18 15:46:11 tom Exp $
 ===============================================================================
 Changes since Lynx 2.8 release

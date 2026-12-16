@@ -61,3 +61,27 @@ ignored by consumers; no timestamps anywhere; arrays preserve document order.
 | 69 | network failure after retries |
 | 75 | rendered, but the page needs images or CSS - promote me |
 | 76 | TLS or certificate refusal - never promote past this |
+
+## Printing a dump
+
+`scripts/print.py` turns a `--format=markdown` dump into a print-ready PDF, through
+[print-kit](https://github.com/drsamonline/Print-kit) and typst.
+
+```sh
+volumen --dump --format=markdown https://example.org/ > page.md
+python3 scripts/print.py page.md --check      # does the dump obey this contract?
+python3 scripts/print.py page.md -o page.pdf
+```
+
+**It validates before it prints.** A print path that accepts anything hides the serialiser's
+bugs: a relative URL that survives into the markdown prints as a dead link, and nobody notices
+until somebody reads the PDF. `--check` refuses a dump with a relative target, raw HTML or an
+unclosed fence, naming the line — exit 1, nothing written.
+
+**Images are printed as alt text with a footnote.** print-kit fetches nothing and refuses images
+rather than half-doing them, so `![Logo](url)` becomes `[image 1: Logo]` in place and
+`[1] Logo — url` in a list at the end. A picture the reader cannot see is still a picture they
+should know existed.
+
+The serialiser itself is `ROADMAP.md` P2 and does not exist yet; this half is written against
+the contract above, which does.
