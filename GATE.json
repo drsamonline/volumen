@@ -1,0 +1,7 @@
+{
+  "$comment": "What is not a page. WWW/ holds saved web pages, the input to the reader's tests. lynx_help/ is the vendored help corpus the browser ships, not this repository's own pages.",
+  "ignore": [
+    "WWW/",
+    "lynx_help/"
+  ]
+}
